@@ -13,3 +13,7 @@ jobs:
         run: bash -n install.sh
       - name: Preview all profiles
         run: bash install.sh --dry-run all
+      - name: Validate presets and catalog
+        run: |
+          bash install.sh --preset fullstack --dry-run
+          bash install.sh --preset ai-lab --list

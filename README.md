@@ -13,6 +13,11 @@ cd pc-setup-package-mac
 ./install.sh --dry-run base dev
 ./install.sh base dev
 ./install.sh all
+
+# 作業別プリセットとパッケージ一覧
+./install.sh --preset ai-lab --dry-run
+./install.sh --preset fullstack
+./install.sh --preset fullstack --list
 ```
 
 ## Profiles
@@ -24,8 +29,19 @@ cd pc-setup-package-mac
 | `cloud` | クラウド・DevOps | AWS CLI, Azure CLI, Google Cloud CLI, Terraform, kubectl, Helm |
 | `security` | 防御・管理 | Nmap, GnuPG, Wireshark, KeePassXC |
 | `ai` | ローカル推論 | Ollama |
+| `shell` | モダンな CLI | Starship, bat, zoxide, chezmoi, mise, tmux |
 
 引数を省略すると `base` のみ、`all` は全部です。プロファイル間の重複パッケージは Homebrew Bundle によって再確認されます。
+
+### Presets
+
+| Preset | 含まれるプロファイル | 想定用途 |
+| --- | --- | --- |
+| `minimal` | base | 新しい Mac の基礎環境 |
+| `fullstack` | base + dev + cloud + shell | Web/バックエンド・インフラ開発 |
+| `ai-lab` | base + dev + ai + security + shell | ローカル AI・安全な検証環境 |
+
+`--preset` と個別プロファイルは同時指定できません。`--list` は一覧表示のみを行います。`shell` はプロンプトや dotfiles を自動変更しません。
 
 ## Maintenance and safety
 
@@ -38,3 +54,11 @@ cd pc-setup-package-mac
 - macOS や Homebrew のバージョンによって利用できないパッケージがあります。エラー時は該当の `Brewfile` を確認してください。
 
 GitHub Actions はシェル構文と `--dry-run` を検証します。実アプリの導入は実行しません。
+
+## 参考にしたプロジェクト
+
+- [thoughtbot/laptop](https://github.com/thoughtbot/laptop) — 事前に内容を確認するセットアップ手順と CLI ツール選定
+- [geerlingguy/mac-dev-playbook](https://github.com/geerlingguy/mac-dev-playbook) — 再実行できる環境構築と CI 検証
+- [chezmoi](https://www.chezmoi.io/) — dotfiles を別管理する方針
+
+設計思想を参考にした独立実装です。上記のコードや設定ファイルのコピーはしていません。
