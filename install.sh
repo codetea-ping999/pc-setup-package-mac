@@ -22,7 +22,8 @@ while [[ $# -gt 0 ]]; do
     --help|-h) usage; exit 0 ;;
     all) selected_profiles=("${available_profiles[@]}"); shift ;;
     base|dev|cloud|security|ai|shell)
-      if [[ " ${selected_profiles[*]} " != *" $1 "* ]]; then
+      # `${arr[*]-}` keeps this safe under `set -u` on macOS's bundled Bash 3.2, where an empty array is "unbound".
+      if [[ " ${selected_profiles[*]-} " != *" $1 "* ]]; then
         selected_profiles+=("$1")
       fi
       shift
