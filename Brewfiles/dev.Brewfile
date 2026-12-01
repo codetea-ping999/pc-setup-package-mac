@@ -1,0 +1,10 @@
+# Application development
+brew "python@3.12"
+brew "node"
+brew "go"
+brew "uv"
+brew "git-lfs"
+brew "shellcheck"
+cask "docker"
+cask "dbeaver-community"
+cask "postman"

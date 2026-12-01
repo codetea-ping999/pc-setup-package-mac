@@ -1,0 +1,23 @@
+name: Validate setup
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  dry-run:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Bash syntax
+        run: bash -n install.sh
+      - name: Preview all profiles
+        run: bash install.sh --dry-run all
+      - name: Explicit profiles work with the bundled Bash 3.2 (/bin/bash)
+        run: |
+          /bin/bash install.sh --dry-run base dev
+          /bin/bash install.sh --dry-run base base dev
+      - name: Validate presets and catalog
+        run: |
+          bash install.sh --preset fullstack --dry-run
+          bash install.sh --preset ai-lab --list
