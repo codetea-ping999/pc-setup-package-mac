@@ -1,0 +1,10 @@
+# Essential engineer tools
+brew "git"
+brew "gh"
+brew "jq"
+brew "ripgrep"
+brew "fd"
+brew "fzf"
+brew "wget"
+cask "visual-studio-code"
+cask "iterm2"
