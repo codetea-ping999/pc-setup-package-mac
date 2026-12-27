@@ -1,28 +1,45 @@
 # macOS PC Setup Package
 
-ITエンジニア向けの macOS セットアップを [Homebrew Bundle](https://docs.brew.sh/Brew-Bundle-and-Brewfile) で管理します。各プロファイルの `Brewfile` は編集・レビュー可能です。
+Review command-line tools and desktop apps together in a Brewfile for each profile.
 
-## Quick start
+プロファイル別の Brewfile で CLI ツールとデスクトップアプリをまとめて確認できます。
 
-まず [公式手順](https://brew.sh/) で Homebrew を導入してください。スクリプトは Homebrew 自体を勝手にインストールしません。
+![macOS setup diagram / 説明図 — Homebrew Bundle · Brewfile · Formulae · Casks](docs/setup.svg)
+
+## Preview / 導入前の確認
+
+Use Git and Bash. Review the [script](install.sh) and [catalog](Brewfiles/). The last two commands preview `base` + `dev` and list the `fullstack` preset without installing packages.
+
+[スクリプト](install.sh)と[一覧](Brewfiles/)を確認してください。末尾の2行は基本・開発ツールの導入予定と `fullstack` の内容を表示するだけです。
 
 ```bash
 git clone https://github.com/codetea-ping999/pc-setup-package-mac.git
 cd pc-setup-package-mac
-
 ./install.sh --dry-run base dev
-./install.sh base dev
-./install.sh all
-
-# 作業別プリセットとパッケージ一覧
-./install.sh --preset ai-lab --dry-run
-./install.sh --preset fullstack
 ./install.sh --preset fullstack --list
 ```
 
+## Install / 実際のインストール
+
+Bash can preview the files without Homebrew. Install [Homebrew](https://brew.sh/) separately before applying. Each profile runs `brew bundle install --no-upgrade`. Check cask compatibility with your Mac and review Docker Desktop licensing. Model downloads and app sign-in are separate.
+
+プレビューは Bash だけで可能です。導入前に Homebrew を別途用意してください。プロファイルごとに `--no-upgrade` で処理します。
+
+**Apply the first preview only / 最初に確認した基本・開発ツールを導入**
+
+```bash
+./install.sh base dev
+```
+
+## Selection / 選び方
+
+The default is `base`. Choose individual profiles or one preset. `all` selects all six profiles. Review the HashiCorp tap entry for Terraform in the cloud profile. A preview reads local files and cannot confirm package availability.
+
+省略時は `base` のみです。個別指定とプリセットは併用できません。`all` は全6種類です。プレビューでは配布状況まで確認できません。
+
 ## Profiles
 
-| Profile | 用途 | 主なツール |
+| Profile | 用途 | Examples / 主なツール |
 | --- | --- | --- |
 | `base` (default) | 普段使い | Git, gh, jq, ripgrep, fd, VS Code, iTerm2 |
 | `dev` | アプリ開発 | Python 3.12, Node.js, Go, uv, Docker Desktop, DBeaver, Postman |
@@ -35,11 +52,11 @@ cd pc-setup-package-mac
 
 ### Presets
 
-| Preset | 含まれるプロファイル | 想定用途 |
+| Preset | Profiles / 含まれるプロファイル | 想定用途 |
 | --- | --- | --- |
 | `minimal` | base | 新しい Mac の基礎環境 |
 | `fullstack` | base + dev + cloud + shell | Web/バックエンド・インフラ開発 |
-| `ai-lab` | base + dev + ai + security + shell | ローカル AI・安全な検証環境 |
+| `ai-lab` | base + dev + ai + security + shell | ローカル AI・検証用ツール |
 
 `--preset` と個別プロファイルは同時指定できません。`--list` は一覧表示のみを行います。`shell` はプロンプトや dotfiles を自動変更しません。
 
